@@ -1,21 +1,26 @@
-# n8n Support Ticket Routing Workflow
+# n8n Support Ticket Routing Automation
 
-This project demonstrates a support ticket routing workflow built with n8n.
+An automated support ticket routing workflow built with n8n to classify and route incoming tickets based on priority and category.
 
-## Purpose
+## Project Overview
 
-The workflow automatically routes incoming support tickets based on their priority and category.
+This project demonstrates how support tickets can be automatically routed to the appropriate team using conditional and multi-path workflow logic.
+
+The workflow evaluates ticket priority using an IF node and ticket category using a Switch node. A fallback route ensures that unmatched tickets are sent for manual review.
 
 ## Workflow Logic
 
-### IF Node
-The IF node checks the ticket priority:
+### 1. Ticket Data
+The workflow receives ticket information including priority and category.
+
+### 2. Priority Routing — IF Node
+The IF node evaluates the ticket priority:
 
 - Urgent → On-Call Agent
-- Normal → Normal Queue
+- Other tickets → Normal Queue
 
-### Switch Node
-The Switch node routes tickets according to their category:
+### 3. Category Routing — Switch Node
+The Switch node routes tickets according to category:
 
 - Billing → Billing Team
 - Tech Support → Tech Support Team
@@ -24,14 +29,35 @@ The Switch node routes tickets according to their category:
 - Partnerships → Partnerships Team
 - Fallback → Manual Review
 
-## Key Concepts Demonstrated
+### 4. Fallback Handling
+Tickets that do not match any defined category are automatically routed to Manual Review, preventing tickets from being lost or left unhandled.
 
-- IF Nodes
-- Switch Nodes
-- AND/OR conditional logic
+## Tools Used
+
+- n8n
+- IF Node
+- Switch Node
+- Conditional Logic
+- Workflow Automation
+
+## Skills Demonstrated
+
+- Support process automation
+- Conditional workflow logic
+- Multi-path routing
+- IF and Switch node configuration
 - Fallback routing
 - Workflow testing and debugging
+- n8n workflow design
 
-## Tool Used
+## Repository Contents
 
-n8n
+- `Support Ticket Routing.json` — Exported n8n workflow that can be imported into n8n.
+
+## Example Use Case
+
+An urgent support ticket is routed to the On-Call Agent based on its priority. Tickets are also classified by category and directed to the appropriate support team, while unmatched categories are sent to Manual Review.
+
+## Author
+
+Yemisi Blessing Akindoyin
